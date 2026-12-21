@@ -3,102 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Follow @sammiedfab to unlock the link</title>
-<meta name="description" content="Follow @sammiedfab on X to unlock a list of startups hiring right now.">
+<title>Unlock the link · Sammie</title>
+<meta name="description" content="Follow @sammiedfab, like and repost the post to unlock the link to startups hiring right now.">
 <style>
-  :root { --bg:#0b0b0f; --card:#15151c; --line:#26262f; --text:#f2f2f5; --muted:#9a9aa8; --accent:#e50914; --ok:#22c55e; }
+  :root { --bg:#0e0f13; --card:#17181f; --line:#272834; --text:#f4f4f6; --muted:#9b9cab; --accent:#1d9bf0; --ok:#22c55e; --err:#f87171; }
   * { box-sizing:border-box; }
-  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
-         background:radial-gradient(1200px 600px at 50% -10%, #2a0a0d 0%, var(--bg) 60%);
-         color:var(--text); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  .card { width:100%; max-width:420px; background:var(--card); border:1px solid var(--line);
-          border-radius:20px; padding:32px 28px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.5); }
-  .logo { font-weight:800; font-size:28px; letter-spacing:.5px; color:var(--accent); margin:0 0 4px; }
-  h1 { font-size:20px; margin:8px 0 6px; }
-  p { color:var(--muted); margin:0 0 24px; }
-  .steps { text-align:left; display:grid; gap:12px; margin-bottom:8px; }
-  .step { display:flex; gap:14px; align-items:center; padding:14px; border:1px solid var(--line); border-radius:14px; }
-  .num { flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
-         background:#22222b; font-weight:700; font-size:14px; }
-  .step.done .num { background:var(--ok); color:#04130a; }
-  .step .body { flex:1; }
-  .step .title { font-weight:600; }
-  .step .sub { color:var(--muted); font-size:13px; }
-  a.btn, button.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%;
-         padding:12px 16px; margin-top:10px; border-radius:12px; border:0; font:inherit; font-weight:700;
-         cursor:pointer; text-decoration:none; transition:transform .05s, opacity .2s; }
-  a.btn:active, button.btn:active { transform:scale(.98); }
+  body { margin:0; background:radial-gradient(900px 500px at 50% -10%, #10283b 0%, var(--bg) 65%); color:var(--text);
+         font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; min-height:100vh; }
+  .wrap { max-width:560px; margin:auto; padding:24px 18px 48px; }
+  .top { display:flex; justify-content:space-between; align-items:center; }
+  .top a { color:inherit; text-decoration:none; font-weight:700; }
+  .tag { border:1px solid var(--line); border-radius:999px; padding:6px 14px; color:var(--muted); font-size:14px; }
+  h1 { font-size:clamp(34px,8vw,52px); line-height:1.02; letter-spacing:-.03em; margin:32px 0 12px; }
+  .sub { color:var(--muted); font-size:18px; margin:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:24px; margin-top:24px;
+          box-shadow:0 20px 60px rgba(0,0,0,.35); }
+  .bars { display:flex; gap:8px; }
+  .bars i { height:5px; flex:1; border-radius:99px; background:#2a2b37; transition:background .3s; }
+  .bars i.on { background:var(--accent); }
+  .step { letter-spacing:.12em; color:var(--muted); font-weight:700; font-size:13px; margin:22px 0 6px; }
+  h2 { font-size:26px; margin:0 0 6px; letter-spacing:-.02em; }
+  p { color:var(--muted); margin:0 0 6px; }
+  input { width:100%; padding:14px; border:1px solid var(--line); border-radius:12px; font:inherit; background:#0f1016; color:var(--text); margin-top:10px; }
+  input:focus { outline:none; border-color:var(--accent); }
+  .btn { display:block; width:100%; text-align:center; border:0; border-radius:14px; padding:15px; font:inherit; font-size:17px;
+         font-weight:700; text-decoration:none; cursor:pointer; margin-top:12px; }
   .btn-x { background:#fff; color:#000; }
-  .btn-go { background:var(--accent); color:#fff; }
-  .btn[disabled] { opacity:.35; cursor:not-allowed; }
-  .hint { font-size:12px; color:var(--muted); margin-top:16px; min-height:1em; }
-  svg { width:16px; height:16px; }
+  .btn-main { background:var(--accent); color:#fff; }
+  .btn-go { background:var(--ok); color:#04130a; }
+  .btn:disabled { opacity:.35; cursor:not-allowed; }
+  .ok { display:inline-block; background:rgba(34,197,94,.12); color:var(--ok); padding:6px 12px; border-radius:999px; font-weight:700; font-size:14px; margin-bottom:10px; }
+  .err { color:var(--err); font-weight:600; font-size:14px; min-height:20px; margin-top:8px; }
+  .note { font-size:13px; color:var(--muted); margin-top:10px; }
+  .hidden { display:none; }
+  .foot { color:var(--muted); font-size:13px; text-align:center; margin-top:20px; }
+  .foot a { color:var(--text); }
 </style>
 </head>
 <body>
-<main class="card">
-  <div class="logo">Hiring Right Now</div>
-  <h1>Unlock access</h1>
-  <p>Follow <strong>@sammiedfab</strong> on X, then come back here to get the link to startups hiring right now.</p>
-
-  <div class="steps">
-    <div class="step" id="s1">
-      <div class="num">1</div>
-      <div class="body">
-        <div class="title">Follow @sammiedfab</div>
-        <div class="sub">Opens X in a new tab</div>
-        <a class="btn btn-x" id="follow" href="https://x.com/intent/follow?screen_name=sammiedfab" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          Follow on X
-        </a>
-      </div>
-    </div>
-    <div class="step" id="s2">
-      <div class="num">2</div>
-      <div class="body">
-        <div class="title">Open hiringrightnow.com</div>
-        <div class="sub" id="s2sub">Unlocks after you follow</div>
-        <button class="btn btn-go" id="go" disabled>Locked</button>
-      </div>
-    </div>
+<div class="wrap">
+  <div class="top">
+    <a href="https://x.com/sammiedfab" target="_blank" rel="noopener">𝕏 Sammie · @sammiedfab</a>
+    <span class="tag">free link</span>
   </div>
-  <div class="hint" id="hint"></div>
-</main>
+
+  <h1>Unlock the link.</h1>
+  <p class="sub">Paste the post link, then follow, like and repost on X to open the link to startups hiring right now.</p>
+
+  <div class="card">
+    <div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
+
+    <!-- step 1 -->
+    <section data-step="1">
+      <div class="step">STEP 1 OF 5</div>
+      <h2>Drop the post link</h2>
+      <p>Open the post on <b>@sammiedfab</b>, tap share, copy link, and paste it below.</p>
+      <input id="postUrl" type="url" inputmode="url" placeholder="https://x.com/sammiedfab/status/…" autocomplete="off">
+      <div class="err" id="err1"></div>
+      <button class="btn btn-main" id="next1">Continue</button>
+    </section>
+
+    <!-- step 2 -->
+    <section data-step="2" class="hidden">
+      <div class="step">STEP 2 OF 5</div>
+      <span class="ok">✓ Post link added</span>
+      <h2>Follow @sammiedfab</h2>
+      <p>Tap follow, then come back to this tab.</p>
+      <a class="btn btn-x" data-open="follow" target="_blank" rel="noopener" href="https://x.com/intent/follow?screen_name=sammiedfab">Follow @sammiedfab on X</a>
+      <button class="btn btn-main" id="next2" disabled>I followed, continue</button>
+      <div class="note">The button unlocks after you open the follow page.</div>
+    </section>
+
+    <!-- step 3 -->
+    <section data-step="3" class="hidden">
+      <div class="step">STEP 3 OF 5</div>
+      <span class="ok">✓ Followed on X</span>
+      <h2>Like the post</h2>
+      <p>Tap like, then come back to this tab.</p>
+      <a class="btn btn-x" data-open="like" target="_blank" rel="noopener" id="likeLink" href="#">Like the post on X</a>
+      <button class="btn btn-main" id="next3" disabled>I liked it, continue</button>
+      <div class="note">The button unlocks after you open the like page.</div>
+    </section>
+
+    <!-- step 4 -->
+    <section data-step="4" class="hidden">
+      <div class="step">STEP 4 OF 5</div>
+      <span class="ok">✓ Liked the post</span>
+      <h2>Repost the post</h2>
+      <p>Tap repost, then come back to this tab.</p>
+      <a class="btn btn-x" data-open="repost" target="_blank" rel="noopener" id="rtLink" href="#">Repost on X</a>
+      <button class="btn btn-main" id="next4" disabled>I reposted, unlock</button>
+      <div class="note">The button unlocks after you open the repost page.</div>
+    </section>
+
+    <!-- step 5 -->
+    <section data-step="5" class="hidden">
+      <div class="step">STEP 5 OF 5</div>
+      <span class="ok">✓ Unlocked</span>
+      <h2>You're in 🎉</h2>
+      <p>Find growing startups that fit you, the founder to write to, and the email to send.</p>
+      <a class="btn btn-go" href="https://hiringrightnow.com/" target="_blank" rel="noopener">Open hiringrightnow.com →</a>
+    </section>
+  </div>
+
+  <div class="foot">Made by <a href="https://x.com/sammiedfab" target="_blank" rel="noopener">@sammiedfab</a></div>
+</div>
 
 <script>
-  var DEST = "https://hiringrightnow.com/";
-  var KEY = "sammiedfab_followed";
-  var go = document.getElementById("go");
-  var hint = document.getElementById("hint");
+(function () {
+  var KEY = "sammiedfab_gate";
+  var state = { step: 1, tweetId: "" };
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved && saved.step) state = saved; } catch (e) {}
 
-  function unlock() {
-    document.getElementById("s1").classList.add("done");
-    go.disabled = false;
-    go.textContent = "Open hiringrightnow.com \u2192";
-    document.getElementById("s2sub").textContent = "Thanks for following!";
-    hint.textContent = "";
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function setLinks() {
+    if (!state.tweetId) return;
+    document.getElementById("likeLink").href = "https://x.com/intent/like?tweet_id=" + state.tweetId;
+    document.getElementById("rtLink").href = "https://x.com/intent/retweet?tweet_id=" + state.tweetId;
   }
 
-  if (localStorage.getItem(KEY) === "1") unlock();
+  function show(n) {
+    state.step = n; save();
+    document.querySelectorAll("section[data-step]").forEach(function (s) {
+      s.classList.toggle("hidden", Number(s.dataset.step) !== n);
+    });
+    document.querySelectorAll(".bars i").forEach(function (b, i) { b.classList.toggle("on", i < n); });
+  }
 
-  document.getElementById("follow").addEventListener("click", function () {
-    var left = 5;
-    hint.textContent = "Finish following on X\u2026 unlocking in " + left + "s";
-    var t = setInterval(function () {
-      left -= 1;
-      if (left > 0) {
-        hint.textContent = "Finish following on X\u2026 unlocking in " + left + "s";
-      } else {
-        clearInterval(t);
-        try { localStorage.setItem(KEY, "1"); } catch (e) {}
-        unlock();
-      }
-    }, 1000);
+  // Step 1: read the status id from the pasted post link
+  document.getElementById("next1").addEventListener("click", function () {
+    var v = document.getElementById("postUrl").value.trim();
+    var m = v.match(/(?:x|twitter)\.com\/([A-Za-z0-9_]+)\/status(?:es)?\/(\d+)/i);
+    var err = document.getElementById("err1");
+    if (!m) { err.textContent = "That doesn't look like a post link. It should look like x.com/sammiedfab/status/…"; return; }
+    if (m[1].toLowerCase() !== "sammiedfab") { err.textContent = "Paste the link to a post from @sammiedfab."; return; }
+    err.textContent = "";
+    state.tweetId = m[2];
+    setLinks();
+    show(2);
   });
 
-  go.addEventListener("click", function () {
-    if (!go.disabled) window.location.href = DEST;
+  // Steps 2-4: unlock "continue" after the X page has been opened
+  var pairs = { follow: "next2", like: "next3", repost: "next4" };
+  document.querySelectorAll("a[data-open]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var btn = document.getElementById(pairs[a.dataset.open]);
+      setTimeout(function () { btn.disabled = false; }, 1500);
+    });
   });
+  document.getElementById("next2").addEventListener("click", function () { show(3); });
+  document.getElementById("next3").addEventListener("click", function () { show(4); });
+  document.getElementById("next4").addEventListener("click", function () { show(5); });
+
+  setLinks();
+  show(state.step);
+})();
 </script>
 </body>
 </html>
