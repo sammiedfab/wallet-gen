@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Follow @sammiedfab to unlock JtgFlix</title>
-<meta name="description" content="Follow @sammiedfab on X to unlock access to JtgFlix.">
+<title>Follow @sammiedfab to unlock the link</title>
+<meta name="description" content="Follow @sammiedfab on X to unlock a list of startups hiring right now.">
 <style>
   :root { --bg:#0b0b0f; --card:#15151c; --line:#26262f; --text:#f2f2f5; --muted:#9a9aa8; --accent:#e50914; --ok:#22c55e; }
   * { box-sizing:border-box; }
@@ -37,9 +37,9 @@
 </head>
 <body>
 <main class="card">
-  <div class="logo">JtgFlix</div>
+  <div class="logo">Hiring Right Now</div>
   <h1>Unlock access</h1>
-  <p>Follow <strong>@sammiedfab</strong> on X, then come back here to get your link.</p>
+  <p>Follow <strong>@sammiedfab</strong> on X, then come back here to get the link to startups hiring right now.</p>
 
   <div class="steps">
     <div class="step" id="s1">
@@ -56,7 +56,7 @@
     <div class="step" id="s2">
       <div class="num">2</div>
       <div class="body">
-        <div class="title">Open JtgFlix</div>
+        <div class="title">Open hiringrightnow.com</div>
         <div class="sub" id="s2sub">Unlocks after you follow</div>
         <button class="btn btn-go" id="go" disabled>Locked</button>
       </div>
@@ -66,7 +66,7 @@
 </main>
 
 <script>
-  var DEST = "https://jtgflix.xyz/";
+  var DEST = "https://hiringrightnow.com/";
   var KEY = "sammiedfab_followed";
   var go = document.getElementById("go");
   var hint = document.getElementById("hint");
@@ -74,7 +74,7 @@
   function unlock() {
     document.getElementById("s1").classList.add("done");
     go.disabled = false;
-    go.textContent = "Open JtgFlix \u2192";
+    go.textContent = "Open hiringrightnow.com \u2192";
     document.getElementById("s2sub").textContent = "Thanks for following!";
     hint.textContent = "";
   }
