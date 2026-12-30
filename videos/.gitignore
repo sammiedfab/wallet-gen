@@ -1,3 +1,4 @@
 out/
 *.wav
 node_modules/
+*.mp3
