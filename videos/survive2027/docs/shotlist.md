@@ -1,4 +1,4 @@
-# Survive 2027 - shot list (112 BPM, 112 beats, 60 s, 9:16)
+# Survive 2027 - shot list (112 BPM, 112 beats, 60 s, 16:9 (portrait layout still in film.js))
 Numbers come only from sim.py -> sim.js. Yellow level = balance. Red ground = in debt.
 | beats | shot |
 |---|---|
