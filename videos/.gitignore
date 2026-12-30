@@ -2,3 +2,5 @@ out/
 *.wav
 node_modules/
 *.mp3
+!quantumproof/audio/sfx/*
+!quantumproof/audio/vo/narrator.mp3
